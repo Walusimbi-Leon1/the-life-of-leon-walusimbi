@@ -711,6 +711,74 @@ That's more than okay.
 
 That's the future I chose.
 
+## Chapter Twenty-Three: The Weight of a Launch
+
+The first time Trivia Rumble went live, I sat in front of my laptop for three hours waiting for someone to play it.
+
+Not a player. Not a tester. Just *someone*. Anyone. I'd deployed the game to Vercel, connected it to Firebase, tested it myself seventeen times until I could predict every question that would appear. I'd written the code, styled the UI, made the buttons clickable, made the score counter work, made the whole thing function exactly the way I'd designed it. And then I sat there, watching the analytics dashboard show exactly zero users.
+
+The silence was loud.
+
+You build something because you believe in it. That's the fuel. But there's a gap between building and being seen, and in that gap, you start to question everything. Did I build the wrong thing? Is the game too simple? Too boring? Does anyone even care about trivia anymore? The questions I'd written — were they good? Were they interesting? Were they the kind of thing someone would want to answer at 2 AM when they couldn't sleep?
+
+I didn't have answers. I had a deployed game and an empty dashboard.
+
+But here's the thing about building in public: you learn to live with the silence. You learn that the empty dashboard is not a verdict, it's a starting point. The game was live. That was the achievement. The players would come later — or they wouldn't, and I'd build something else. Either way, I had shipped.
+
+I think that's what separates people who make things from people who talk about making things. The talkers never have to face the empty dashboard. They never have to sit with the uncomfortable reality that the world didn't immediately notice their brilliant creation. But the makers — the real ones — they know that feeling intimately. They've sat in front of their own empty dashboards, wondering if it was all worth it.
+
+It was worth it. It always is, even when it doesn't feel like it at the time.
+
+Trivia Rumble eventually found its players. Not millions. Not thousands. But people played it. People answered the questions. People got scores, shared them, came back for more. The game taught me something I couldn't have learned any other way: that the gap between launch and adoption is not a failure. It's a feature. It's the space where you learn what works and what doesn't, where you iterate, where you improve.
+
+I applied that lesson to everything after. SnakeWorld. Pop Party. Bible Trivia. Voice Vibes. Bluff Dice. Dice Arena. YouTrivia. Every game I built after that first launch had a different relationship with the empty dashboard. I stopped expecting instant validation. I started expecting to learn.
+
+---
+
+The games came from different places.
+
+SnakeWorld was nostalgia. The snake game is the first game most people who grew up with computers ever played. The one where you guide a pixelated snake around a screen, eating food, growing longer, avoiding your own tail. I remember playing it on a phone that wasn't mine, in a time when mobile games were still a novelty. I wanted to build my own version — not a clone, but a tribute. Something that carried the spirit of the original while being unmistakably mine.
+
+Trivia Rumble was ambition. I wanted to build something that felt like a real game, with real mechanics, real scoring, real replayability. The questions had to be interesting, the interface had to be clean, the whole experience had to feel polished. I spent days on the question bank alone, writing and rewriting questions across categories — history, science, geography, entertainment, sports. I wanted the player to feel like they were being tested by someone who actually knew what they were talking about.
+
+Pop Party was energy. I wanted something bright, fast, fun — a game that could be picked up and played in two minutes and leave you smiling. It didn't need to be profound. It needed to be enjoyable. That was the whole brief.
+
+Bible Trivia was personal. Growing up in East Africa, the Bible was everywhere in my world — in school, in church, in conversations. I knew the stories. I knew the verses. I wanted to build something that tested that knowledge in a way that was respectful and engaging. It wasn't about preaching. It was about connecting with a text that had shaped so much of my culture.
+
+Voice Vibes was experimental. I wanted to explore what happens when a game responds to sound — when the player's voice becomes part of the mechanic. It wasn't the biggest game I ever built, but it was the one that taught me the most about what was possible. The browser had capabilities I hadn't fully explored. Voice Vibes pushed me to explore them.
+
+The dice games were pure mechanics. Bluff Dice and Dice Arena were about probability, psychology, and the simple joy of rolling numbers. There's something primal about dice — the randomness, the anticipation, the way a single roll can change everything. I wanted to capture that in code.
+
+Each game taught me something. SnakeWorld taught me about collision detection and game loops. Trivia Rumble taught me about state management and user experience. Pop Party taught me about animation and timing. Bible Trivia taught me about content curation and cultural sensitivity. Voice Vibes taught me about Web Audio APIs and browser capabilities. The dice games taught me about randomness and fairness.
+
+But they all taught me the same lesson, eventually: shipping is the only thing that matters.
+
+---
+
+There's a moment that happens after every launch, and I've come to recognize it. It's the moment when the thing you built stops being a project and starts being a product. When you stop thinking about the code and start thinking about the user. When you stop asking "does this work?" and start asking "does this work *for someone*?"
+
+That transition is never instant. It happens in small increments. A player sends feedback. A bug gets reported. Someone shares a screenshot. Someone asks for a feature you hadn't considered. Each of these moments pulls you out of your own head and into the real world, where real people are interacting with the thing you made.
+
+I live for those moments.
+
+Not because they validate me — I stopped needing validation after the first empty dashboard — but because they teach me. They show me what I couldn't see when I was building in isolation. They reveal the gaps between what I intended and what I delivered. They give me the information I need to make the next thing better.
+
+I remember the first time someone reported a bug in one of my games. It was a small thing — a button that didn't respond correctly on mobile, a scoring issue that only appeared under specific conditions. But that report was gold. It was a window into how someone else was using the game, what they expected, what they noticed. I fixed the bug, but more importantly, I learned something about my own blind spots.
+
+That's the process. Build. Launch. Learn. Iterate. Repeat.
+
+It never stops. Every game I've built exists in a state of constant improvement. I go back to old projects, refactor code, fix bugs, add features. The games are never finished — they're just at a point where I can step away and focus on something else for a while.
+
+---
+
+People ask me sometimes why I build so many things. Why not focus on one project and make it perfect? Why spread myself so thin across books, games, websites, AI systems?
+
+The answer is simple: I'm not trying to make one perfect thing. I'm trying to make many good things. I'm trying to learn as much as I can, as quickly as I can, from as many different domains as possible. Every project teaches me something that applies to the others. The discipline of writing a book informs the patience of debugging a game. The architecture of a website informs the structure of an AI prompt. The lessons compound.
+
+And there's another reason: I love the feeling of starting something new. The blank page. The empty repository. The fresh canvas. There's a particular kind of excitement that comes from the beginning of a project, when everything is possible and nothing has gone wrong yet. I chase that feeling. I've made peace with the fact that I always will.
+
+The empty dashboard doesn't scare me anymore. It's just the first step. The first of many. And every time I take it, I get a little better at the journey that follows.
+
 ---
 
 ## About This Book
