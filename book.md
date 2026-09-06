@@ -867,6 +867,50 @@ The games are free. They're on my sites, playable in the browser, no downloads, 
 
 That's the whole point. The cloud gives me the workshop. The games give me the reason to keep building.
 
+## A Home on the Web
+
+The games needed a place to live. That was the thought that started the websites. A game that exists only on your laptop is not a game yet — it's a sketch, a promise you made to yourself in the dark. I wanted people to actually play the things I built. Anyone, anywhere, on any device. No downloads, no sign-ups, no friction. Just a link and a browser.
+
+So I built a home for everything.
+
+YouBooks came first. It started with a simple conviction: if I've written all these books, and I've given them to the world as public domain, then the world should have a door to walk through. Not a store. A door. The books are CC0 — anyone can read them, copy them, share them, print them. So the reading should be free and easy.
+
+I built YouBooks as an online library of everything I've written. Whispers of Destiny, Salt and Silk, Burning Hours (The Taste of You), letters-i-never-sent, beyond-the-horizon, the-rhythm-of-your-heart, under-the-acacia-tree, The Architecture of Thought, Architecture of Stillness, Atlas of Feeling, the celebrity biographies of MrBeast, Elon Musk, Donald Trump, IShowSpeed. All of them. One shelf. One page.
+
+I wanted the reading experience to feel like a book. Clean pages. No ads. No noise. Just text and the next chapter button. I spent hours on the small things — font size, line height, the spacing between paragraphs, how the page breathes when you scroll. It's the same care I put into writing the sentences themselves. If a reader lands on one of my pages, I want them to stay. I want them to forget they're on a website at all.
+
+YouAudiobooks came next, and it nearly broke me in the best way. I've always loved the idea of listening to a story. There's something intimate about a voice in your ear — it changes the relationship between the listener and the words. I wanted my books to exist in that form too. So I built a site with 18 audiobooks. Not recorded in a studio — I don't have a studio. Generated. Synthesized. But mine. I fed the full text of each book into a voice engine and let it speak the words back.
+
+The first time I played one, I felt like I was hearing my own writing for the first time. Reading your own words, you're inside the sentences. Hearing them read back, you're outside, listening. You notice the rhythm. You notice the sentences that drag and the ones that land. It made me a better editor. It also gave me a strange kind of pride — the same pride I felt the first time my snake game went live. These books existed in a new form now. They could reach people who would never read a screen but would happily listen to a story.
+
+Generating 18 audiobooks was its own education. Each book had to be split into chapters, each chapter into chunks small enough for the voice engine to handle. I wrote scripts to do the splitting, scripts to send the text, scripts to stitch the audio back together. I learned the limits of free tools — the character caps, the daily quotas, the way a single long sentence can break the rhythm of the voice. So I learned to break long sentences myself. To add punctuation that helped the voice breathe. The books sound better for it. Even the writing got better, because I was editing with my ears.
+
+The voice-support on the site is part of that same vision. A button that reads the text aloud, right on the page. I built it because not everyone reads the same way. Some people need audio. Some people are on a bus, or cooking, or just tired of looking at screens. The button gives them access. Access is the whole point of everything I build.
+
+Money is a strange subject for me. I built all of this for free. The books are free. The games are free. The websites are free. But free doesn't pay for servers, and servers are not optional. So I built a support page. A small thing. A button. A Paystack payment link. Paystack works in Uganda — that was the key. I didn't need some Silicon Valley processor that barely knows Africa exists. I needed something local, something real, something that actually works where I live. Paystack was that something.
+
+I remember the first time a payment came through. Someone, somewhere, decided my work was worth their money. I stared at the screen for a while. It wasn't a lot. It was a gesture. But it was proof — proof that the work could sustain itself, proof that it had value to someone other than me. I didn't build any of this for money. But I'm not ashamed that it can make money. The bills are real. The servers are real. The electricity that keeps my laptop glowing at 2 a.m. is real. A creator who pretends money doesn't matter is a creator who will eventually stop creating.
+
+YouSongs surprises people. I love music. I've always loved music. Growing up in East Africa, sound is everywhere — in the markets, in the churches, in the way people walk to rhythms only they can hear. I wanted a place for my own music. Not songs recorded in a studio — I'm not that kind of musician. But songs I composed and shaped, melodies I built the same way I build everything else: by starting small and iterating. YouSongs is my music corner. It's not the biggest site I've built. But it's mine.
+
+The Git Dashboard is the most honest thing I've made. It's a live view of my GitHub — my repositories, my commits, my activity, everything I'm working on. No secrets. No hiding. If you want to see how I work, you can. You can watch commits land in real time. You can see the moment I fixed a bug at 3 a.m. You can see the days when nothing worked at all.
+
+I built it for two reasons. First, transparency. I keep nothing secret in my repos — the code is right there, public, for anyone to read, learn from, or copy. Second, accountability. The dashboard tells the truth about my own work. I can't fool myself into thinking I'm making progress when the commits say otherwise.
+
+The sites run on a stack I chose for practical reasons. Vercel for the frontends — fast, free, reliable. Firebase for the data — the game scores, the counters, the small things that need a home. Cloudflare Workers for the edge — little functions that run closer to the user, faster than any single server. AWS EC2 for my AI team. Kamatera for Builder. Paystack for the money. I chose each one by asking a single question: does it work? Not "is it popular?" Not "will it look good on a resume?" Does it work, and can I afford it, and can I fix it when it breaks?
+
+I learned that lesson the hard way — from the dead Railway server. Early on, I had something running on Railway, and one day it just stopped. No warning. No explanation that made sense. The server was gone. The free tier is a gift, not a promise. It can be revoked at any moment. That taught me to spread my work across providers, to build things that can survive the death of any single part. If one service dies, the rest keep standing.
+
+The websites are the home I built for my work. The books live on YouBooks. The audio lives on YouAudiobooks. The music lives on YouSongs. The games live on their own pages, playable in the browser, scores streaming into Firebase. The code lives on GitHub, visible through the dashboard. Everything has a place. Everything is accessible. Anyone with a phone and an internet connection can find my work and use it.
+
+That is the part that still gets me. I grew up in East Africa, in a place where the internet was not always a given, where the tools of creation were not always in reach. And now I have a library, a music studio, an arcade, and an office — all virtual, all free, all open. I built them with my own hands, on my own laptop, in my own timezone, at my own pace.
+
+The cloud is the great equalizer. It doesn't care where you were born. It doesn't care what your passport says or how your accent sounds. It cares about one thing only: what you can build. And I have built. I am still building. Every night, when the world goes quiet and the cursor blinks on the screen, I build a little more.
+
+The websites are not the destination. They're the foundation — the home where all the other things get to live. I built the home so the work could breathe.
+
+And the work is still growing.
+
 ---
 
 ## About This Book
