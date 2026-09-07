@@ -43,11 +43,11 @@ jobs:
               text = f.read()
 
           generator = pipeline(text, voice=os.environ['VOICE'], speed=1.0)
-          all_audio = []
-          for _, _, audio in generator:
-              all_audio.extend(audio)
-
-          sf.write('dist/track.wav', all_audio, 24000)
+          
+          # Stream audio chunks directly to file to prevent running out of RAM
+          with sf.SoundFile('dist/track.wav', mode='w', samplerate=24000, channels=1) as outfile:
+              for _, _, audio in generator:
+                  outfile.write(audio)
           "
 
       - name: Process & Encode to MP3
