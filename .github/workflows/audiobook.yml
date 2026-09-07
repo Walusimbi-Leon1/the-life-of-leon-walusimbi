@@ -1,0 +1,96 @@
+name: Audiobook Generation
+
+on:
+  schedule:
+    - cron: '0 07 */3 * *'
+  workflow_dispatch:
+
+env:
+  BOOK_MD: README.md   # Adjust if your main text lives elsewhere (e.g., v2.0/book.md)
+  VOICE: af_heart      
+  SPEED: "0.85"        
+  BITRATE: "128k"      
+
+jobs:
+  generate-audiobook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies & Tools
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install --quiet "kokoro==0.9.4" "numpy<2" scipy soundfile
+          if ! command -v ffmpeg >/dev/null; then 
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          fi
+
+      - name: Generate Raw Audio (Kokoro)
+        run: |
+          mkdir -p dist
+          python3 -c "
+          import os, soundfile as sf
+          from kokoro import KPipeline
+
+          pipeline = KPipeline(lang_code='a')
+          with open(os.environ['BOOK_MD'], 'r', encoding='utf-8') as f:
+              text = f.read()
+
+          generator = pipeline(text, voice=os.environ['VOICE'], speed=1.0)
+          all_audio = []
+          for _, _, audio in generator:
+              all_audio.extend(audio)
+
+          sf.write('dist/track.wav', all_audio, 24000)
+          "
+
+      - name: Process & Encode to MP3
+        id: encode
+        run: |
+          OUTPUT_NAME="${{ github.event.repository.name }}_audiobook.mp3"
+          ffmpeg -y -i dist/track.wav -af "atempo=${{ env.SPEED }}" -ar 44100 -b:a "${{ env.BITRATE }}" \
+            "dist/${OUTPUT_NAME}" -loglevel warning
+          
+          DUR=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "dist/${OUTPUT_NAME}" | awk '{printf "%.1f",$1/60}')
+          echo "duration_min=$DUR" >> "$GITHUB_OUTPUT"
+          echo "file_name=${OUTPUT_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Determine Release Tag
+        id: version
+        run: |
+          EXISTING=$(gh release list --limit 100 --json tagName \
+            --repo "${{ github.repository }}" | grep -oE '[0-9]+\.[0-9]+-audiobook' | sort -V | tail -1)
+          if [ -z "$EXISTING" ]; then VER="1.0"; else
+            CUR="${EXISTING%%-audiobook}"
+            MAJ="${CUR%%.*}"; MIN="${CUR#*.}"
+            MIN=$((MIN+1))
+            if [ "$MIN" -ge 10 ]; then MIN=0; MAJ=$((MAJ+1)); fi
+            VER="$MAJ.$MIN"
+          fi
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "tag=v${VER}-audiobook" >> "$GITHUB_OUTPUT"
+
+      - name: Create or Update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.version.outputs.tag }}"
+          ASSET_FILE="dist/${{ steps.encode.outputs.file_name }}"
+          NOTES="Audiobook generated automatically using Kokoro TTS.\n\n- **Duration:** ${{ steps.encode.outputs.duration_min }} mins\n- **Voice:** ${{ env.VOICE }}"
+          
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET_FILE" --clobber --repo "${{ github.repository }}"
+          else
+            gh release create "$TAG" "$ASSET_FILE" \
+              --title "Audiobook v${{ steps.version.outputs.version }}" \
+              --notes "$NOTES" \
+              --repo "${{ github.repository }}"
+          fi
