@@ -1,12 +1,10 @@
 name: Audiobook Generation
 
 on:
-  schedule:
-    - cron: '0 07 */3 * *'
-  workflow_dispatch:
+  workflow_dispatch: # Manual trigger only
 
 env:
-  BOOK_MD: README.md   # Adjust if your main text lives elsewhere (e.g., v2.0/book.md)
+  BOOK_MD: book.md     # Points directly to book.md in your repository
   VOICE: af_heart      
   SPEED: "0.85"        
   BITRATE: "128k"      
@@ -63,34 +61,32 @@ jobs:
           echo "duration_min=$DUR" >> "$GITHUB_OUTPUT"
           echo "file_name=${OUTPUT_NAME}" >> "$GITHUB_OUTPUT"
 
-      - name: Determine Release Tag
-        id: version
+      - name: Generate Date-Based Tag
+        id: tag
         run: |
-          EXISTING=$(gh release list --limit 100 --json tagName \
-            --repo "${{ github.repository }}" | grep -oE '[0-9]+\.[0-9]+-audiobook' | sort -V | tail -1)
-          if [ -z "$EXISTING" ]; then VER="1.0"; else
-            CUR="${EXISTING%%-audiobook}"
-            MAJ="${CUR%%.*}"; MIN="${CUR#*.}"
-            MIN=$((MIN+1))
-            if [ "$MIN" -ge 10 ]; then MIN=0; MAJ=$((MAJ+1)); fi
-            VER="$MAJ.$MIN"
-          fi
-          echo "version=$VER" >> "$GITHUB_OUTPUT"
-          echo "tag=v${VER}-audiobook" >> "$GITHUB_OUTPUT"
+          DATE_TAG=$(date +'%Y.%m.%d')
+          TAG="audiobook-${DATE_TAG}"
+          
+          # If a release with today's tag already exists, append a sequence number
+          COUNTER=1
+          FINAL_TAG="$TAG"
+          while gh release view "$FINAL_TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; do
+            FINAL_TAG="${TAG}.${COUNTER}"
+            COUNTER=$((COUNTER+1))
+          done
+          
+          echo "tag=$FINAL_TAG" >> "$GITHUB_OUTPUT"
+          echo "date=$DATE_TAG" >> "$GITHUB_OUTPUT"
 
-      - name: Create or Update GitHub Release
+      - name: Create New GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${{ steps.version.outputs.tag }}"
+          TAG="${{ steps.tag.outputs.tag }}"
           ASSET_FILE="dist/${{ steps.encode.outputs.file_name }}"
-          NOTES="Audiobook generated automatically using Kokoro TTS.\n\n- **Duration:** ${{ steps.encode.outputs.duration_min }} mins\n- **Voice:** ${{ env.VOICE }}"
+          NOTES="Audiobook generated on ${{ steps.tag.outputs.date }} using Kokoro TTS.\n\n- **Duration:** ${{ steps.encode.outputs.duration_min }} mins\n- **Voice:** ${{ env.VOICE }}"
           
-          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$ASSET_FILE" --clobber --repo "${{ github.repository }}"
-          else
-            gh release create "$TAG" "$ASSET_FILE" \
-              --title "Audiobook v${{ steps.version.outputs.version }}" \
-              --notes "$NOTES" \
-              --repo "${{ github.repository }}"
-          fi
+          gh release create "$TAG" "$ASSET_FILE" \
+            --title "Audiobook — ${{ steps.tag.outputs.date }}" \
+            --notes "$NOTES" \
+            --repo "${{ github.repository }}"
