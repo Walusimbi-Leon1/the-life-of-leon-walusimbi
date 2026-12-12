@@ -5,8 +5,6 @@ name: Daily Book Writing
 # never rate-limits us. Pushing to main auto-deploys GitHub Pages.
 
 on:
-  schedule:
-    - cron: "30 4 * * *"   # 04:30 UTC = 07:30 EAT — the book grows every morning
   workflow_dispatch:
 
 permissions:
